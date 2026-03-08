@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Mi Amor 💜</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#b57edc,#e6b3ff);
+    font-family: Arial;
+    overflow:hidden;
+}
+
+/* SOBRE */
+
+.sobre{
+    width:300px;
+    height:200px;
+    background:#8a2be2;
+    position:relative;
+    cursor:pointer;
+    border-radius:8px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-weight:bold;
+    font-size:20px;
+    text-align:center;
+}
+
+/* CARTA */
+
+.carta{
+    position:absolute;
+    width:350px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    display:none;
+}
+
+.carta h1{
+    color:#7b2cbf;
+}
+
+.carta p{
+    font-size:16px;
+}
+
+/* FLORES */
+
+.flor{
+    position:absolute;
+    font-size:25px;
+    animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    100%{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+}
+
+/* CONFETI */
+
+.confeti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:purple;
+    animation:caer 4s linear infinite;
+}
+
+@keyframes caer{
+    0%{
+        transform:translateY(-50px) rotate(0deg);
+    }
+    100%{
+        transform:translateY(100vh) rotate(360deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sobre" onclick="abrirCarta()">
+💌 Presiona para abrir
+</div>
+
+<div class="carta" id="carta">
+
+<h1>💜 Feliz Día de la Mujer 💜</h1>
+
+<p>
+
+Hoy celebramos a todas las mujeres del mundo,  
+pero mi corazón celebra especialmente a una.
+
+<br><br>
+
+Me siento profundamente afortunado de tenerte en mi vida.  
+Eres una mujer increíble: fuerte, hermosa, inteligente  
+y llena de luz.
+
+<br><br>
+
+Aunque oficialmente seas mi novia,  
+para mí siempre serás mi esposa,  
+porque así de grande es el amor  
+que siento por ti.
+
+<br><br>
+
+Gracias por acompañarme,  
+por apoyarme,  
+por hacer mis días más felices  
+y por existir.
+
+<br><br>
+
+💜 Te amo muchísimo. 💜
+
+</p>
+
+</div>
+
+<script>
+
+function abrirCarta(){
+
+document.querySelector(".sobre").style.display="none";
+document.getElementById("carta").style.display="block";
+
+crearFlores();
+crearConfeti();
+
+}
+
+/* FLORES */
+
+function crearFlores(){
+
+for(let i=0;i<20;i++){
+
+let flor=document.createElement("div");
+flor.className="flor";
+flor.innerHTML="🌸";
+
+flor.style.left=Math.random()*100+"%";
+flor.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(flor);
+
+}
+
+}
+
+/* CONFETI */
+
+function crearConfeti(){
+
+for(let i=0;i<40;i++){
+
+let conf=document.createElement("div");
+conf.className="confeti";
+
+conf.style.left=Math.random()*100+"%";
+conf.style.backgroundColor=
+["#b5179e","#7209b7","#c77dff","#9d4edd"]
+[Math.floor(Math.random()*4)];
+
+conf.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(conf);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
